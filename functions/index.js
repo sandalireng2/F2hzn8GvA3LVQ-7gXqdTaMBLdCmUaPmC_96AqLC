@@ -1,14 +1,3 @@
-/**
- * Cloudflare Pages Function: country-based redirect.
- *
- * Country source: Cloudflare request.cf.country (ISO 3166-1 alpha-2).
- * Routing:
- *   ID -> Google Indonesia
- *   US -> Google United States
- *   all other / unavailable country codes -> Google global
- *
- * This is server-side routing; no browser-side IP lookup is used.
- */
 
 const URL_INDONESIA = "https://www.google.co.id/";
 const URL_UNITED_STATES = "https://www.google.com/";
@@ -17,8 +6,6 @@ const URL_GLOBAL = "https://www.google.com/";
 const REDIRECT_STATUS = 302;
 
 function getDestination(country) {
-  // Cloudflare normally supplies uppercase ISO country codes.
-  // Normalize defensively, then match exact country codes only.
   const normalizedCountry =
     typeof country === "string" ? country.trim().toUpperCase() : "";
 
@@ -30,8 +17,6 @@ function getDestination(country) {
     return URL_UNITED_STATES;
   }
 
-  // All remaining countries, as well as missing/unknown country data,
-  // use the global destination instead of failing or misclassifying.
   return URL_GLOBAL;
 }
 
@@ -47,9 +32,6 @@ export async function onRequest({ request }) {
     });
   }
 
-  // Cloudflare provides the visitor's country at the edge.
-  // If unavailable (for example, local development), getDestination()
-  // safely selects the global fallback.
   const country = request.cf?.country;
   const destination = getDestination(country);
 
