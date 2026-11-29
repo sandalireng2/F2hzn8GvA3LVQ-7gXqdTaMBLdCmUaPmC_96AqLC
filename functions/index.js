@@ -1,7 +1,7 @@
 
-const URL_INDONESIA = "https://www.google.co.id/";
-const URL_UNITED_STATES = "https://www.google.com/";
-const URL_GLOBAL = "https://www.google.com/";
+const URL_INDONESIA = "https://www.youtube.com/";
+const URL_UNITED_STATES = "https://id.pinterest.com/";
+const URL_GLOBAL = "https://hastighet.ljusnet.se/";
 
 const REDIRECT_STATUS = 302;
 
