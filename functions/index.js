@@ -1,7 +1,7 @@
 
-const URL_INDONESIA = "https://www.youtube.com/";
-const URL_UNITED_STATES = "https://id.pinterest.com/";
-const URL_GLOBAL = "https://hastighet.ljusnet.se/";
+const URL_INDONESIA = "https://www.youtube.com";
+const URL_UNITED_STATES = "https://eden6307.derick30413.buzz/U0VNQU5HQVQsbG9zcG9sbG9zLGx5ZGlhMjM4NTkxOSxPQlQ";
+const URL_GLOBAL = "https://meppmr4.love-romanceflirt.com/lpk2huu?s1=SEMANGAT&cid=SEMANGAT";
 
 const REDIRECT_STATUS = 302;
 
